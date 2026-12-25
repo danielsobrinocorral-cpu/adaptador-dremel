@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# Environment & secrets
+.env
+.env.local
+
+# CAD & temporary / backup files
+*.bak
+*.tmp
+~$*
+*.log
+*.FCBak
+*.FCStd1
+
+# OS / Editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Optional local scratch / large transient renders
+scratch/
+*.png.tmp
