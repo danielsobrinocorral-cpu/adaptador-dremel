@@ -1,17 +1,15 @@
 """
 Soporte Horizontal Modular / Mini-Torno para Dremel 4250 (Bambu Lab A1 - PETG)
 ==============================================================================
-Parametric Build123d assembly derived from calibrated 105 mm photographs
-(`lateral.JPG`, `superior.JPG`, `inferior.JPG`, 100.0 mm digital caliper scale)
-and verified brass heat-set insert inventory (`brass_inserts_m2_m4_kit.jpg`).
+Rev 2 — True Dremel 4250 superellipse profile (p = 2.35, verified from
+`dremel_4250_front_1..3.jpg` + calibrated 105 mm `lateral`/`superior`/`inferior`
+photos) + authentic Dremel Workstation 220 / Multi-Vise 2500 industrial styling
+(Anthracite Slate / Cobalt Blue / Accent Orange), zero printability compromise.
 
 Coordinate System:
   X : longitudinal along twin Ø10 mm rails (0 = Dremel rear, 450 = rear block)
   Y : transverse (0 = spindle axis, -40 = operator/front rail, +40 = back rail)
   Z : vertical above flat workshop base (Z = 0 = top of plywood/steel base)
-
-Authoring Note:
-  All structural dimensions and FDM PETG clearances are named constants below.
 """
 
 from pathlib import Path
@@ -23,13 +21,18 @@ from build123d import *
 # 1. PARAMETROS GLOBALES (MEDIDAS VERIFICADAS Y TOLERANCIAS FDM PETG)
 # ==============================================================================
 
+# --- Paleta industrial estilo Dremel Workstation 220 / Multi-Vise 2500 ---
+COL_SLATE = Color("#2D333B")   # Bases estructurales, cuna y carro
+COL_BLUE = Color("#0066B2")    # Abrazaderas superiores, puente guía, prensa, V-block
+COL_ORANGE = Color("#E85D04")  # Mandos interactivos (volantes, tope, regla X)
+
 # --- Bancada y guías lineales HTA3D (≤ 20 €) ---
 RAIL_LENGTH = 450.0
 RAIL_DIA = 10.0
 RAIL_R = RAIL_DIA / 2.0
-RAIL_Y = 40.0                 # Ejes en Y = ±40.0 mm (separación 80 mm)
-Z_RAIL = 18.0                 # Altura del eje de las varillas sobre base Z=0
-Z_SPINDLE = 72.0              # Altura del eje de la broca sobre base Z=0
+RAIL_Y = 40.0                  # Ejes en Y = ±40.0 mm (separación 80 mm)
+Z_RAIL = 18.0                  # Altura del eje de las varillas sobre base Z=0
+Z_SPINDLE = 72.0               # Altura del eje de la broca sobre base Z=0
 
 # --- Rodamientos ---
 LM10UU_ID = 10.0
@@ -38,60 +41,65 @@ LM10UU_L = 29.0
 
 B623ZZ_ID = 3.0
 B623ZZ_OD = 10.0
-B623ZZ_W = 4.0                # 2× apilados = 8.0 mm de guiado giratorio
+B623ZZ_W = 4.0                 # 2× apilados = 8.0 mm de guiado giratorio
 
-# --- Dremel 4250 (EZ Twist puesta, medido con 105 mm + calibre 100.0 mm) ---
+# --- Dremel 4250 (EZ Twist puesta, fotos 105 mm + frontales 1..3) ---
 # Abrazadera delantera C1: cuello cilíndrico EZ Twist (X_dremel = 16..30 mm)
 C1_BORE_DIA = 26.8
-C1_X_CENTER = 129.0           # Collet tip en X = 129 + 23 = 152.0 mm
-C1_CLAMP_W = 14.0             # X = 122..136 mm (libre de tuerca y bloqueo eje)
-C1_BASE_W = 22.0              # X = 118..140 mm
+C1_OUTER_R = 21.5              # Arco concéntrico (pared 8.1 mm)
+C1_X_CENTER = 129.0            # Punta pinza en X = 129 + 23 = 152.0 mm
+C1_CLAMP_W = 14.0              # X = 122..136 mm (libre de tuerca y bloqueo eje)
+C1_BASE_W = 22.0               # X = 118..140 mm
 C1_SPLIT_GAP = 2.5
-C1_BOLT_Y = 21.0              # 2× insertos M4*6*6
+C1_BOLT_Y = 21.0               # 2× insertos M4*6*6
 
 # Abrazadera trasera C2: cuerpo central sólido "4250" (X_dremel = 117..139 mm)
-C2_X_CENTER = 24.0            # Distancia C1-C2 = 105.0 mm exactos
-C2_CLAMP_W = 22.0             # X = 13..35 mm (tras interruptor 107, antes rejilla 148)
-C2_BASE_W = 24.0              # X = 12..36 mm
-C2_BORE_W = 50.4              # Ancho horizontal (superior.JPG)
-C2_BORE_H = 57.6              # Alto vertical (lateral.JPG)
-C2_BORE_R = 16.0              # Radio esquinas superelipse/estadio
-C2_Z_OFFSET = 1.4             # Centro cuerpo Dremel +1.4 mm sobre eje broca
+# Sección real: superelipse continua (curva de Lamé p = 2.35), NO rectángulo plano
+C2_X_CENTER = 24.0             # Distancia C1-C2 = 105.0 mm exactos
+C2_CLAMP_W = 22.0              # X = 13..35 mm (tras interruptor 107, antes rejilla 148)
+C2_BASE_W = 24.0               # X = 12..36 mm
+C2_BORE_W = 50.4               # Ancho horizontal (superior.JPG)
+C2_BORE_H = 57.6               # Alto vertical (lateral.JPG)
+C2_BORE_P = 2.35               # Exponente superelipse verificado en front_2/front_3.jpg
+C2_OUTER_WALL = 8.5            # Pared concéntrica uniforme alrededor de la superelipse
+C2_OUTER_W = C2_BORE_W + 2.0 * C2_OUTER_WALL   # 67.4 mm
+C2_OUTER_H = C2_BORE_H + 2.0 * C2_OUTER_WALL   # 74.6 mm
+C2_Z_OFFSET = 1.4              # Centro cuerpo Dremel +1.4 mm sobre eje broca
 C2_SPLIT_GAP = 2.5
-C2_BOLT_Y = 34.0              # 2× M4*6*6 tapa + 2× M4*6*6 calibración ±2 mm
+C2_BOLT_Y = 34.0               # 2× M4*6*6 tapa + 2× M4*6*6 calibración ±2 mm
 
 COLLET_TIP_X = C1_X_CENTER + 23.0  # 152.0 mm
 
 # --- Insertos térmicos de latón reales (kit Brass Hot Melt Nut) ---
-M4_6_PILOT_D = 5.4            # M4*6*6 (OD 6 mm, L 6 mm) -> 8 uds usadas / 10
+M4_6_PILOT_D = 5.4             # M4*6*6 (OD 6 mm, L 6 mm) -> 8 uds usadas / 10
 M4_6_PILOT_H = 7.5
-M4_4_PILOT_D = 5.4            # M4*4*6 (OD 6 mm, L 4 mm) -> 2 uds usadas / 10
+M4_4_PILOT_D = 5.4             # M4*4*6 (OD 6 mm, L 4 mm) -> 2 uds usadas / 10
 M4_4_PILOT_H = 5.5
-M3_6_PILOT_D = 4.4            # M3*6*5 (OD 5 mm, L 6 mm) -> 13 uds usadas / 20
+M3_6_PILOT_D = 4.4             # M3*6*5 (OD 5 mm, L 6 mm) -> 13 uds usadas / 20
 M3_6_PILOT_H = 7.5
 
 # --- Tornillería M6 (husillos X y Z, paso 1.0 mm/vuelta) ---
 M6_CLEAR_D = 6.4
-M6_NUT_AF = 10.3              # Tuerca hexagonal M6 (entrecaras 10 mm + 0.3 holgura)
+M6_NUT_AF = 10.3               # Tuerca hexagonal M6 (entrecaras 10 mm + 0.3 holgura)
 M6_NUT_H = 5.4
 
 # --- Tolerancias FDM PETG (Bambu Lab A1, boquilla 0.4 mm) ---
-CLR_SLIP_RADIAL = 0.15        # Casquillos PETG deslizantes sobre varilla Ø10
-CLR_DOVETAIL = 0.25           # Holgura por cara en colas de milano 60°
-CLR_BEARING_FIT = 0.10        # Ajuste rodamiento 623ZZ / LM10UU
-MOUNT_HOLE_D = 4.5            # Fijación a tablero base (tornillos madera/M4)
+CLR_SLIP_RADIAL = 0.15         # Casquillos PETG deslizantes sobre varilla Ø10
+CLR_DOVETAIL = 0.25            # Holgura por cara en colas de milano 60°
+CLR_BEARING_FIT = 0.10         # Ajuste rodamiento 623ZZ / LM10UU
+MOUNT_HOLE_D = 4.5             # Fijación a tablero base (tornillos madera/M4)
 
 # --- Carro móvil (abierto por detrás para listones largos) ---
 CAR_X_START = 290.0
-CAR_X_LEN = 110.0             # X = 290..400 mm
+CAR_X_LEN = 110.0              # X = 290..400 mm
 CAR_X_CENTER = CAR_X_START + CAR_X_LEN / 2.0  # 345.0 mm
-LM10UU_X1 = 308.5             # 294..323 mm
-LM10UU_X2 = 381.5             # 367..396 mm
+LM10UU_X1 = 308.5              # 294..323 mm
+LM10UU_X2 = 381.5              # 367..396 mm
 CAR_DECK_Z_BOT = 27.5
 CAR_DECK_Z_TOP = 35.0
-PILLAR_X_W = 38.0             # X = 326..364 mm
-PILLAR_INNER_Y = 36.0         # Corredor totalmente abierto: 72 mm de ancho
-PILLAR_OUTER_Y = 50.0         # Pared maciza 14 mm (9 mm tras ranura dovetail)
+PILLAR_X_W = 38.0              # X = 326..364 mm
+PILLAR_INNER_Y = 36.0          # Corredor totalmente abierto: 72 mm de ancho
+PILLAR_OUTER_Y = 50.0          # Pared maciza 14 mm (9 mm tras ranura dovetail)
 PILLAR_TOP_Z = 82.0
 
 # Posición nominal mesa Z (listón 15×30 mm centrado en Z_SPINDLE = 72.0 mm)
@@ -125,29 +133,68 @@ REAR_X_END = 450.0
 # 2. FUNCIONES AUXILIARES DE GEOMETRIA
 # ==============================================================================
 
-def rounded_rect_face(w: float, h: float, r: float) -> Face:
-    """2D centered rounded rectangle on XY plane."""
-    r = min(r, w / 2.0 - 0.1, h / 2.0 - 0.1)
-    with BuildSketch() as sk:
-        RectangleRounded(w, h, r)
-    return sk.sketch.faces()[0]
+def superellipse_points_2d(w: float, h: float, p: float = 2.35, n_pts: int = 96):
+    """Centered Lamé superellipse (|y/a|^p + |z/b|^p = 1) vertices."""
+    a = w / 2.0
+    b = h / 2.0
+    exp = 2.0 / p
+    pts = []
+    for k in range(n_pts):
+        t = 2.0 * math.pi * k / n_pts
+        ct = math.cos(t)
+        st = math.sin(t)
+        y = a * (1.0 if ct >= 0.0 else -1.0) * (abs(ct) ** exp)
+        z = b * (1.0 if st >= 0.0 else -1.0) * (abs(st) ** exp)
+        pts.append((y, z))
+    return pts
+
+
+def make_superellipse_prism_x(x_start: float, x_end: float, z_center: float,
+                              w: float, h: float, p: float = 2.35,
+                              n_pts: int = 96) -> Solid:
+    """Smooth superellipse solid extruded along +X from x_start to x_end."""
+    pts = [(y, z_center + z) for (y, z) in superellipse_points_2d(w, h, p, n_pts)]
+    with BuildPart(mode=Mode.PRIVATE) as bp:
+        with BuildSketch(Plane.YZ.offset(x_start)) as sk:
+            with BuildLine():
+                Polyline(*pts, close=True)
+            make_face()
+        extrude(sk.sketch, amount=x_end - x_start)
+    return bp.part
 
 
 def make_rod_block_lower(x_start: float, x_end: float, half_y: float = 66.0,
                          top_z: float = 32.0, add_mount_holes: bool = True,
                          add_pinch: bool = True) -> Solid:
-    """Standard lower rail block sitting flush on Z=0 with twin Ø10 bores,
-    outer pinch slits, M3*6*5 vertical clamp bosses, and base mounting holes."""
+    """Architectural A-frame lower rail block sitting flush on Z=0 with twin Ø10 bores,
+    45° chamfered shoulders, recessed Dremel-style side aesthetic panels, M3*6*5 vertical
+    clamp bosses, and flat base mounting flanges."""
     x_len = x_end - x_start
     xc = 0.5 * (x_start + x_end)
-    with BuildPart() as bp:
-        # Base body
-        with Locations((xc, 0, top_z / 2.0)):
-            Box(x_len, half_y * 2.0, top_z)
-        # Step down outer flange outside ±54 mm for clean screw head seating
-        for sy in (-1, 1):
-            with Locations((xc, sy * (half_y - 6.0), top_z - 10.0)):
-                Box(x_len + 0.2, 12.2, 20.2, mode=Mode.SUBTRACT)
+    flange_h = 12.0
+    # 2D YZ profile with architectural 45° shoulders
+    pts = [
+        (-half_y, 0.0),
+        (half_y, 0.0),
+        (half_y, flange_h),
+        (half_y - 12.0, flange_h),
+        (half_y - 12.0, top_z - 6.0),
+        (half_y - 18.0, top_z),
+        (-(half_y - 18.0), top_z),
+        (-(half_y - 12.0), top_z - 6.0),
+        (-(half_y - 12.0), flange_h),
+        (-half_y, flange_h),
+    ]
+    with BuildPart(mode=Mode.PRIVATE) as bp:
+        with BuildSketch(Plane.YZ.offset(x_start)) as sk:
+            with BuildLine():
+                Polyline(*pts, close=True)
+            make_face()
+        extrude(sk.sketch, amount=x_len)
+        # Subtle 1.5 mm recessed Bosch/Dremel styling panel on front & back faces
+        for sx in (-1, 1):
+            with Locations((xc + sx * (x_len / 2.0 - 0.75), 0.0, 10.5)):
+                Box(1.6, 52.0, 11.0, mode=Mode.SUBTRACT)
         # Twin Ø10.0 mm rod bores
         for sy in (-1, 1):
             with Locations((xc, sy * RAIL_Y, Z_RAIL)):
@@ -163,10 +210,10 @@ def make_rod_block_lower(x_start: float, x_end: float, half_y: float = 66.0,
                     Box(x_len + 1.0, sy_w, 2.0, mode=Mode.SUBTRACT)
                 # M3 pinch screw clearance (top half) and M3*6*5 pilot (bottom half)
                 py = sy * (RAIL_Y + 9.0)
-                with Locations((xc, py, top_z - 6.5)):
-                    Cylinder(radius=1.7, height=13.5, mode=Mode.SUBTRACT)
-                with Locations((xc, py, top_z - 1.5)):
-                    Cylinder(radius=3.1, height=3.5, mode=Mode.SUBTRACT)
+                with Locations((xc, py, top_z - 7.5)):
+                    Cylinder(radius=1.7, height=16.0, mode=Mode.SUBTRACT)
+                with Locations((xc, py, top_z - 2.0)):
+                    Cylinder(radius=3.1, height=4.5, mode=Mode.SUBTRACT)
                 with Locations((xc, py, Z_RAIL - 1.0 - M3_6_PILOT_H / 2.0)):
                     Cylinder(radius=M3_6_PILOT_D / 2.0, height=M3_6_PILOT_H,
                              mode=Mode.SUBTRACT)
@@ -179,37 +226,15 @@ def make_rod_block_lower(x_start: float, x_end: float, half_y: float = 66.0,
     return bp.part
 
 
-def make_dovetail_profile_2d(base_w: float, depth: float, clearance: float = 0.0) -> Face:
-    """Isosceles 60° dovetail trapezoid centered on Y=0 with base at X=0 extending to +depth.
-    Wider at X=depth (trapped tongue), narrower neck at X=0."""
-    # tan(30°) = 0.57735 -> neck half-width shrinks by depth / tan(60°)
-    flare = depth / math.tan(math.radians(60.0))
-    hw_wide = base_w / 2.0 - clearance
-    hw_neck = max(1.0, hw_wide - flare)
-    pts = [
-        (0.0, -hw_neck),
-        (depth, -hw_wide),
-        (depth, hw_wide),
-        (0.0, hw_neck),
-    ]
-    with BuildSketch() as sk:
-        with BuildLine():
-            Polyline(*pts, close=True)
-        make_face()
-    return sk.sketch.faces()[0]
-
-
 def make_dovetail_xz_cut(xc: float, y_start: float, y_end: float, z_top: float,
                          base_w: float = 18.0, depth: float = 5.0,
                          clearance: float = 0.0, trim_bottom: float = 0.0) -> Solid:
-    """Explicit 60° dovetail prism plunging along -Z from z_top, running Y=y_start..y_end.
-    Use identical base_w and depth for matching male/female walls, plus clearance & trim_bottom."""
+    """Explicit 60° dovetail prism plunging along -Z from z_top, running Y=y_start..y_end."""
     flare = depth / math.tan(math.radians(60.0))
     hw_wide = base_w / 2.0 - clearance
     hw_neck = max(1.0, hw_wide - flare)
     z_bot_full = z_top - depth
     z_bot_trim = z_bot_full + trim_bottom
-    # Keep exact 60° slope at z_bot_trim
     hw_bot = hw_wide - trim_bottom / math.tan(math.radians(60.0))
     pts = [
         (xc - hw_neck, z_top),
@@ -262,15 +287,17 @@ def make_hex_prism(af: float, height: float) -> Solid:
 
 
 # ==============================================================================
-# 3. CONSTRUCCION DE PIEZAS IMPRIMIBLES (PETG)
+# 3. CONSTRUCCION DE PIEZAS IMPRIMIBLES (PETG — ESTILO DREMEL REV 2)
 # ==============================================================================
 
 def build_c1_front_clamp():
-    """01_cabezal_delantero_base + 02_cabezal_delantero_tapa (EZ Twist collar)."""
+    """01_cabezal_delantero_base + 02_cabezal_delantero_tapa (concentric horseshoe arch)."""
+    x0 = C1_X_CENTER - C1_CLAMP_W / 2.0
+    x1 = C1_X_CENTER + C1_CLAMP_W / 2.0
     z_split_lo = Z_SPINDLE - C1_SPLIT_GAP / 2.0   # 70.75
     z_split_hi = Z_SPINDLE + C1_SPLIT_GAP / 2.0   # 73.25
-    saddle_hw = 28.0                               # Y = -28..+28 mm
-    top_z_cap = Z_SPINDLE + C1_BORE_DIA / 2.0 + 6.6  # 92.0 mm
+    ear_hw = 27.5                                  # Y = -27.5..+27.5 mm
+    cap_cb_z = 80.5                                # M4 counterbore floor (7.25 mm solid land)
 
     base_lower = make_rod_block_lower(
         C1_X_CENTER - C1_BASE_W / 2.0,
@@ -280,14 +307,26 @@ def build_c1_front_clamp():
 
     with BuildPart() as bp_base:
         add(base_lower)
-        # Rising saddle tower
-        riser_h = z_split_lo - 32.0
-        with Locations((C1_X_CENTER, 0, 32.0 + riser_h / 2.0)):
-            Box(C1_CLAMP_W, saddle_hw * 2.0, riser_h)
-        # Gusset buttresses along X from base deck up to Z=48 mm
+        # Tapered architectural trapezoidal tower flowing from deck to C1 horseshoe ears
+        tower_pts = [
+            (-32.0, 32.0),
+            (32.0, 32.0),
+            (ear_hw, z_split_lo),
+            (-ear_hw, z_split_lo),
+        ]
+        with BuildSketch(Plane.YZ.offset(x0)) as sk_tw:
+            with BuildLine():
+                Polyline(*tower_pts, close=True)
+            make_face()
+        extrude(sk_tw.sketch, amount=C1_CLAMP_W)
+        # Small structural side gussets at base of tower (Z=32..44)
         for sx in (-1, 1):
             with Locations((C1_X_CENTER + sx * (C1_CLAMP_W / 2.0 + 2.0), 0, 38.0)):
-                Box(4.0, saddle_hw * 2.0 - 8.0, 12.0)
+                Box(4.0, 44.0, 12.0)
+        # Shallow weight-relief/styling arch pocket on lower front tower
+        with Locations((C1_X_CENTER, 0, 45.0)):
+            Cylinder(radius=7.5, height=C1_CLAMP_W + 2.0, rotation=(0, 90, 0),
+                     mode=Mode.SUBTRACT)
         # Circular EZ Twist bore
         with Locations((C1_X_CENTER, 0, Z_SPINDLE)):
             Cylinder(radius=C1_BORE_DIA / 2.0, height=C1_CLAMP_W + 4.0,
@@ -299,42 +338,51 @@ def build_c1_front_clamp():
                          mode=Mode.SUBTRACT)
     c1_base = bp_base.part
     c1_base.label = "01_cabezal_delantero_base"
-    c1_base.color = Color("#1f2937")
+    c1_base.color = COL_SLATE
 
+    # 02 Concentric circular horseshoe cap (prints flat on -X face -> continuous XY hoop!)
     with BuildPart() as bp_cap:
-        cap_h = top_z_cap - z_split_hi
-        with Locations((C1_X_CENTER, 0, z_split_hi + cap_h / 2.0)):
-            Box(C1_CLAMP_W, saddle_hw * 2.0, cap_h)
-        # Upper outer chamfers
+        with Locations((C1_X_CENTER, 0, Z_SPINDLE)):
+            Cylinder(radius=C1_OUTER_R, height=C1_CLAMP_W, rotation=(0, 90, 0))
+        # M4 clamping ears blending tangentially into horseshoe shell
+        with Locations((C1_X_CENTER, 0, z_split_hi + (cap_cb_z - z_split_hi) / 2.0)):
+            Box(C1_CLAMP_W, ear_hw * 2.0, cap_cb_z - z_split_hi)
+        # Trim flat bottom at z_split_hi
+        with Locations((C1_X_CENTER, 0, z_split_hi - 25.0)):
+            Box(C1_CLAMP_W + 4.0, 80.0, 50.0, mode=Mode.SUBTRACT)
+        # Rounded top-outer ear bevels
         for sy in (-1, 1):
-            with Locations((C1_X_CENTER, sy * (saddle_hw - 3.5), top_z_cap - 1.5)):
-                Box(C1_CLAMP_W + 0.2, 7.2, 3.2, mode=Mode.SUBTRACT)
+            with Locations((C1_X_CENTER, sy * (ear_hw - 1.5), cap_cb_z)):
+                Box(C1_CLAMP_W + 2.0, 3.5, 3.0, rotation=(sy * 45.0, 0, 0),
+                    mode=Mode.SUBTRACT)
         # Circular EZ Twist upper bore
         with Locations((C1_X_CENTER, 0, Z_SPINDLE)):
             Cylinder(radius=C1_BORE_DIA / 2.0, height=C1_CLAMP_W + 4.0,
                      rotation=(0, 90, 0), mode=Mode.SUBTRACT)
-        # M4 through holes + counterbores
+        # M4 through holes + generous top counterbores
         for sy in (-1, 1):
-            with Locations((C1_X_CENTER, sy * C1_BOLT_Y, z_split_hi + cap_h / 2.0)):
-                Cylinder(radius=2.25, height=cap_h + 1.0, mode=Mode.SUBTRACT)
-            with Locations((C1_X_CENTER, sy * C1_BOLT_Y, top_z_cap - 2.5)):
-                Cylinder(radius=4.1, height=6.0, mode=Mode.SUBTRACT)
+            with Locations((C1_X_CENTER, sy * C1_BOLT_Y, z_split_hi + 10.0)):
+                Cylinder(radius=2.25, height=22.0, mode=Mode.SUBTRACT)
+            with Locations((C1_X_CENTER, sy * C1_BOLT_Y, cap_cb_z + 10.0)):
+                Cylinder(radius=4.1, height=20.0, mode=Mode.SUBTRACT)
     c1_cap = bp_cap.part
     c1_cap.label = "02_cabezal_delantero_tapa"
-    c1_cap.color = Color("#2563eb")
+    c1_cap.color = COL_BLUE
 
     return c1_base, c1_cap
 
 
 def build_c2_rear_clamp():
     """03_cabezal_trasero_base + 04_cabezal_trasero_cuna_ajustable + 05_cabezal_trasero_tapa.
-    Solid Dremel 4250 mid-body clamp with ±2 mm coaxiality calibration saddle."""
+    True Dremel 4250 superellipse profile (p = 2.35) + concentric horseshoe shell."""
+    x0 = C2_X_CENTER - C2_CLAMP_W / 2.0
+    x1 = C2_X_CENTER + C2_CLAMP_W / 2.0
     z_d2 = Z_SPINDLE + C2_Z_OFFSET                # 73.4 mm
     z_split_lo = z_d2 - C2_SPLIT_GAP / 2.0        # 72.15 mm
     z_split_hi = z_d2 + C2_SPLIT_GAP / 2.0        # 74.65 mm
     z_deck = 38.0                                 # Base top calibration deck
-    saddle_hw = 42.0                              # Y = -42..+42 mm
-    top_z_cap = z_d2 + C2_BORE_H / 2.0 + 7.3      # 109.5 mm
+    ear_hw = 42.0                                 # Y = -42..+42 mm
+    cap_cb_z = 85.0                               # M4 cap bolt seating shelf (10.35 mm land)
 
     base_lower = make_rod_block_lower(
         C2_X_CENTER - C2_BASE_W / 2.0,
@@ -344,105 +392,135 @@ def build_c2_rear_clamp():
 
     with BuildPart() as bp_base:
         add(base_lower)
-        # Raised calibration deck (Z=32..38 mm)
-        with Locations((C2_X_CENTER, 0, 35.0)):
-            Box(C2_CLAMP_W, 82.0, 6.0)
-        # 2× M4*6*6 heat-set insert bosses for locking adjustable cradle
+        # Raised calibration deck (Z=32..38 mm) with chamfered ends
+        deck_pts = [
+            (-45.0, 32.0),
+            (45.0, 32.0),
+            (42.0, z_deck),
+            (-42.0, z_deck),
+        ]
+        with BuildSketch(Plane.YZ.offset(x0)) as sk_dk:
+            with BuildLine():
+                Polyline(*deck_pts, close=True)
+            make_face()
+        extrude(sk_dk.sketch, amount=C2_CLAMP_W)
+        # 2× M4*6*6 heat-set insert pilots for locking adjustable cradle
         for sy in (-1, 1):
             with Locations((C2_X_CENTER, sy * C2_BOLT_Y, z_deck - M4_6_PILOT_H / 2.0)):
                 Cylinder(radius=M4_6_PILOT_D / 2.0, height=M4_6_PILOT_H + 0.1,
                          mode=Mode.SUBTRACT)
     c2_base = bp_base.part
     c2_base.label = "03_cabezal_trasero_base"
-    c2_base.color = Color("#1f2937")
+    c2_base.color = COL_SLATE
 
-    # Helper to make C2 superellipse bore cutter along X axis
-    def cut_d2_bore():
-        with BuildSketch(Plane.YZ.offset(C2_X_CENTER - C2_CLAMP_W / 2.0 - 2.0)) as sk:
-            with Locations((0, z_d2)):
-                RectangleRounded(C2_BORE_W, C2_BORE_H, C2_BORE_R)
-        extrude(sk.sketch, amount=C2_CLAMP_W + 4.0, mode=Mode.SUBTRACT)
+    # Outer & inner superellipse builders (Lamé p = 2.35 matching front_2/front_3.jpg!)
+    outer_shell = lambda: make_superellipse_prism_x(
+        x0, x1, z_d2, C2_OUTER_W, C2_OUTER_H, p=C2_BORE_P
+    )
+    inner_cutter = lambda: make_superellipse_prism_x(
+        x0 - 2.0, x1 + 2.0, z_d2, C2_BORE_W, C2_BORE_H, p=C2_BORE_P
+    )
 
-    # 04 Adjustable lower cradle (sits directly on Z=38.0 mm)
+    # 04 Adjustable lower superellipse cradle (prints flat on -X face!)
     with BuildPart() as bp_cradle:
-        h_cradle = z_split_lo - z_deck
-        with Locations((C2_X_CENTER, 0, z_deck + h_cradle / 2.0)):
-            Box(C2_CLAMP_W, saddle_hw * 2.0, h_cradle)
-        cut_d2_bore()
-        # Side calibration access cutouts leaving 4.3 mm solid wall around Dremel bore (25.2 mm -> cutout starts at 29.5 mm)
-        # and 2.65 mm solid floor beneath top M4*6*6 insert (64.65 mm -> cutout top at 62.0 mm)
+        insert(outer_shell())
+        # Lower slotted mounting feet sitting flush on Z = 38.0 mm
+        with Locations((C2_X_CENTER, 0, z_deck + 3.0)):
+            Box(C2_CLAMP_W, ear_hw * 2.0, 6.0)
+        # Upper M4 split-clamp ears (Z = 62.0..72.15 mm -> 10.15 mm solid thickness)
+        with Locations((C2_X_CENTER, 0, 62.0 + (z_split_lo - 62.0) / 2.0)):
+            Box(C2_CLAMP_W, ear_hw * 2.0, z_split_lo - 62.0)
+        # Trim flat below Z = 38.0 and above z_split_lo = 72.15
+        with Locations((C2_X_CENTER, 0, z_deck - 25.0)):
+            Box(C2_CLAMP_W + 4.0, 110.0, 50.0, mode=Mode.SUBTRACT)
+        with Locations((C2_X_CENTER, 0, z_split_lo + 25.0)):
+            Box(C2_CLAMP_W + 4.0, 110.0, 50.0, mode=Mode.SUBTRACT)
+        # Subtract TRUE Dremel 4250 superellipse bore
+        insert(inner_cutter(), mode=Mode.SUBTRACT)
+        # Slotted ±2.0 mm Y calibration holes on bottom flange + M4*6*6 pilots on top ears
         for sy in (-1, 1):
-            with Locations((C2_X_CENTER, sy * 37.5, 53.0)):
-                Box(C2_CLAMP_W + 1.0, 16.0, 18.0, mode=Mode.SUBTRACT)
-            # Bottom flange slotted hole (4.4 × 8.4 mm along Y for ±2 mm lateral trim)
             with BuildSketch(Plane.XY.offset(z_deck - 0.5)) as sk_slot:
                 with Locations((C2_X_CENTER, sy * C2_BOLT_Y)):
                     SlotOverall(8.4, 4.4, rotation=90)
             extrude(sk_slot.sketch, amount=7.5, mode=Mode.SUBTRACT)
-            # M4*6*6 heat-set insert pilot hole for top cap bolts
             with Locations((C2_X_CENTER, sy * C2_BOLT_Y, z_split_lo - M4_6_PILOT_H / 2.0)):
                 Cylinder(radius=M4_6_PILOT_D / 2.0, height=M4_6_PILOT_H + 0.1,
                          mode=Mode.SUBTRACT)
     c2_cradle = bp_cradle.part
     c2_cradle.label = "04_cabezal_trasero_cuna_ajustable"
-    c2_cradle.color = Color("#374151")
+    c2_cradle.color = COL_SLATE
 
-    # 05 Top split cap
+    # 05 Concentric superellipse horseshoe cap (prints flat on -X face -> zero overhangs!)
     with BuildPart() as bp_cap:
-        cap_h = top_z_cap - z_split_hi
-        with Locations((C2_X_CENTER, 0, z_split_hi + cap_h / 2.0)):
-            Box(C2_CLAMP_W, saddle_hw * 2.0, cap_h)
-        cut_d2_bore()
+        insert(outer_shell())
+        # Lower M4 clamping ears (Z = 74.65..85.0 mm)
+        with Locations((C2_X_CENTER, 0, z_split_hi + (cap_cb_z - z_split_hi) / 2.0)):
+            Box(C2_CLAMP_W, ear_hw * 2.0, cap_cb_z - z_split_hi)
+        # Trim flat below z_split_hi
+        with Locations((C2_X_CENTER, 0, z_split_hi - 25.0)):
+            Box(C2_CLAMP_W + 4.0, 110.0, 50.0, mode=Mode.SUBTRACT)
+        # Subtract TRUE Dremel 4250 superellipse bore
+        insert(inner_cutter(), mode=Mode.SUBTRACT)
+        # M4 through holes + generous open counterbore channels above cap_cb_z = 85.0
         for sy in (-1, 1):
-            # Side weight-relief step
-            with Locations((C2_X_CENTER, sy * (saddle_hw - 3.0), top_z_cap - 4.0)):
-                Box(C2_CLAMP_W + 0.2, 6.2, 8.2, mode=Mode.SUBTRACT)
-            # Through clearance hole + counterbore
-            with Locations((C2_X_CENTER, sy * C2_BOLT_Y, z_split_hi + cap_h / 2.0)):
-                Cylinder(radius=2.25, height=cap_h + 1.0, mode=Mode.SUBTRACT)
-            with Locations((C2_X_CENTER, sy * C2_BOLT_Y, top_z_cap - 4.0)):
-                Cylinder(radius=4.1, height=9.0, mode=Mode.SUBTRACT)
+            with Locations((C2_X_CENTER, sy * C2_BOLT_Y, z_split_hi + 12.0)):
+                Cylinder(radius=2.25, height=26.0, mode=Mode.SUBTRACT)
+            with Locations((C2_X_CENTER, sy * C2_BOLT_Y, cap_cb_z + 15.0)):
+                Cylinder(radius=4.1, height=30.0, mode=Mode.SUBTRACT)
     c2_cap = bp_cap.part
     c2_cap.label = "05_cabezal_trasero_tapa"
-    c2_cap.color = Color("#2563eb")
+    c2_cap.color = COL_BLUE
 
     return c2_base, c2_cradle, c2_cap
 
 
 def build_rear_rod_block():
-    """06_bloque_trasero_varillas (X = 432..450 mm)."""
+    """06_bloque_trasero_varillas (X = 432..450 mm) — architectural A-frame."""
     blk = make_rod_block_lower(REAR_X_START, REAR_X_END, half_y=66.0, top_z=34.0)
     with BuildPart() as bp:
         add(blk)
-        # Central relief pocket so block is light and flat (wood bar glides way above at Z=64.5)
-        with Locations(((REAR_X_START + REAR_X_END) / 2.0, 0, 26.0)):
-            Box(REAR_X_END - REAR_X_START + 1.0, 50.0, 18.0, mode=Mode.SUBTRACT)
+        # Chamfered central low arch (long wood bars pass freely overhead at Z >= 64.5)
+        arch_pts = [
+            (-26.0, 35.0),
+            (26.0, 35.0),
+            (26.0, 22.0),
+            (18.0, 16.0),
+            (-18.0, 16.0),
+            (-26.0, 22.0),
+        ]
+        with BuildSketch(Plane.YZ.offset(REAR_X_START - 1.0)) as sk_a:
+            with BuildLine():
+                Polyline(*arch_pts, close=True)
+            make_face()
+        extrude(sk_a.sketch, amount=REAR_X_END - REAR_X_START + 2.0, mode=Mode.SUBTRACT)
     rear = bp.part
     rear.label = "06_bloque_trasero_varillas"
-    rear.color = Color("#1f2937")
+    rear.color = COL_SLATE
     return rear
 
 
 def build_depth_stop():
-    """07_tope_profundidad (split collar on Y=+40 rod at X=158..170 mm)."""
+    """07_tope_profundidad — sleek teardrop split collar in high-vis Dremel orange."""
     xc = 164.0
     width = 12.0
     with BuildPart() as bp:
+        # Rounded teardrop profile (Ø25 mm collar flowing smoothly into rounded M3 lug)
         with Locations((xc, RAIL_Y, Z_RAIL)):
             Cylinder(radius=12.5, height=width, rotation=(0, 90, 0))
-        # Clamp tab extending in +Y
-        with Locations((xc, RAIL_Y + 12.0, Z_RAIL)):
-            Box(width, 16.0, 16.0)
-        # Trim flat bottom at Z=5.5 mm for clearance above base
-        with Locations((xc, RAIL_Y + 5.0, 2.5)):
-            Box(width + 2.0, 45.0, 6.0, mode=Mode.SUBTRACT)
+        with Locations((xc, RAIL_Y + 14.0, Z_RAIL)):
+            Cylinder(radius=7.5, height=width, rotation=(0, 90, 0))
+        with Locations((xc, RAIL_Y + 7.5, Z_RAIL)):
+            Box(width, 13.0, 15.0)
+        # Flat bottom clearance at Z = 5.5 mm
+        with Locations((xc, RAIL_Y + 6.0, 2.5)):
+            Box(width + 2.0, 50.0, 6.0, mode=Mode.SUBTRACT)
         # Ø10.0 mm rod bore
         with Locations((xc, RAIL_Y, Z_RAIL)):
             Cylinder(radius=RAIL_R, height=width + 2.0, rotation=(0, 90, 0),
                      mode=Mode.SUBTRACT)
         # Horizontal pinch slit
-        with Locations((xc, RAIL_Y + 12.5, Z_RAIL)):
-            Box(width + 2.0, 17.0, 2.0, mode=Mode.SUBTRACT)
+        with Locations((xc, RAIL_Y + 13.5, Z_RAIL)):
+            Box(width + 2.0, 19.0, 2.0, mode=Mode.SUBTRACT)
         # M3 bolt clearance + M3*6*5 insert pilot
         with Locations((xc, RAIL_Y + 14.0, Z_RAIL + 4.5)):
             Cylinder(radius=1.7, height=10.0, mode=Mode.SUBTRACT)
@@ -450,14 +528,12 @@ def build_depth_stop():
             Cylinder(radius=M3_6_PILOT_D / 2.0, height=M3_6_PILOT_H, mode=Mode.SUBTRACT)
     stop = bp.part
     stop.label = "07_tope_profundidad"
-    stop.color = Color("#dc2626")
+    stop.color = COL_ORANGE
     return stop
 
 
 def build_guide_bridge():
-    """08_puente_guia_broca + 09_puente_guia_tapa_623zz (2× stacked 623ZZ bearings).
-    Rests by gravity on top of the Ø10 mm rails (sleeve center at Z = Z_RAIL - 0.15 mm
-    so bore top touches steel rod cleanly at Z = Z_RAIL + 5.0 mm = 23.0 mm)."""
+    """08_puente_guia_broca + 09_puente_guia_tapa_623zz (sculpted Workstation-style truss)."""
     z_sleeve = Z_RAIL - CLR_SLIP_RADIAL            # 17.85 mm (exact top tangency)
     sleeve_r_in = RAIL_R + CLR_SLIP_RADIAL         # 5.15 mm (Ø10.30 mm PETG slip bore)
     sleeve_r_out = 10.0
@@ -471,27 +547,34 @@ def build_guide_bridge():
             with Locations((GUIDE_X_CENTER, sy * RAIL_Y, z_sleeve)):
                 Cylinder(radius=sleeve_r_out, height=GUIDE_SLEEVE_L,
                          rotation=(0, 90, 0))
-        # Cross beam uniting sleeves
-        with Locations((GUIDE_X_CENTER, 0, 21.5)):
-            Box(GUIDE_ARCH_THK, RAIL_Y * 2.0, 12.0)
-        # Vertical bridge tower rising to spindle bearing boss
-        with Locations((GUIDE_X_CENTER, 0, 49.0)):
-            Box(GUIDE_ARCH_THK, 38.0, 50.0)
-        # Triangular/stepped side ribs for stiffness (clean chamfered A-frame)
-        with BuildSketch(Plane.YZ.offset(GUIDE_X_CENTER - GUIDE_ARCH_THK / 2.0)) as sk_ribs:
-            Polygon(
-                (-RAIL_Y + 6.0, 26.0),
-                (-19.0, 26.0),
-                (-19.0, 62.0),
-                align=None,
-            )
-            Polygon(
-                (RAIL_Y - 6.0, 26.0),
-                (19.0, 26.0),
-                (19.0, 62.0),
-                align=None,
-            )
-        extrude(sk_ribs.sketch, amount=GUIDE_ARCH_THK)
+        # Tapered sculptural A-frame truss arch (prints flat on -X face, ZERO supports!)
+        arch_pts = [
+            (-RAIL_Y + 2.0, 15.5),
+            (RAIL_Y - 2.0, 15.5),
+            (RAIL_Y - 2.0, 27.0),
+            (18.5, 62.0),
+            (18.5, 72.0),
+            (-18.5, 72.0),
+            (-18.5, 62.0),
+            (-RAIL_Y + 2.0, 27.0),
+        ]
+        with BuildSketch(Plane.YZ.offset(GUIDE_X_CENTER - GUIDE_ARCH_THK / 2.0)) as sk_arch:
+            with BuildLine():
+                Polyline(*arch_pts, close=True)
+            make_face()
+        extrude(sk_arch.sketch, amount=GUIDE_ARCH_THK)
+        # Centered chamfered truss weight-relief window (Workstation 220 aesthetic!)
+        win_pts = [
+            (-15.0, 28.0),
+            (15.0, 28.0),
+            (10.0, 48.0),
+            (-10.0, 48.0),
+        ]
+        with BuildSketch(Plane.YZ.offset(GUIDE_X_CENTER - GUIDE_ARCH_THK / 2.0 - 1.0)) as sk_w:
+            with BuildLine():
+                Polyline(*win_pts, close=True)
+            make_face()
+        extrude(sk_w.sketch, amount=GUIDE_ARCH_THK + 2.0, mode=Mode.SUBTRACT)
         # Upper round bearing boss around 623ZZ (Z=72 mm)
         with Locations((GUIDE_X_CENTER - 1.5, 0, Z_SPINDLE)):
             Cylinder(radius=16.0, height=11.0, rotation=(0, 90, 0))
@@ -521,34 +604,34 @@ def build_guide_bridge():
                          rotation=(0, 90, 0), mode=Mode.SUBTRACT)
     body = bp_body.part
     body.label = "08_puente_guia_broca"
-    body.color = Color("#0284c7")
+    body.color = COL_BLUE
 
+    # 09 Sleek pill-shaped retainer cap
     with BuildPart() as bp_cap:
-        with Locations((cap_x0 + cap_thk / 2.0, 0, Z_SPINDLE)):
-            Box(cap_thk, 36.0, 14.0)
-        # Center clearance boss
+        with BuildSketch(Plane.YZ.offset(cap_x0)) as sk_c:
+            with Locations((0, Z_SPINDLE)):
+                RectangleRounded(36.0, 14.0, 6.5)
+        extrude(sk_c.sketch, amount=cap_thk)
         with Locations((cap_x0 + cap_thk / 2.0, 0, Z_SPINDLE)):
             Cylinder(radius=9.5, height=cap_thk, rotation=(0, 90, 0))
         # Through bore Ø6.5 mm (clamps outer race of 623ZZ, leaves drill & inner race free)
         with Locations((cap_x0 + cap_thk / 2.0, 0, Z_SPINDLE)):
             Cylinder(radius=3.25, height=cap_thk + 2.0, rotation=(0, 90, 0),
                      mode=Mode.SUBTRACT)
-        # 2× M3 clearance holes
         for sy in (-1, 1):
             with Locations((cap_x0 + cap_thk / 2.0, sy * 12.5, Z_SPINDLE)):
                 Cylinder(radius=1.7, height=cap_thk + 2.0, rotation=(0, 90, 0),
                          mode=Mode.SUBTRACT)
     cap = bp_cap.part
     cap.label = "09_puente_guia_tapa_623zz"
-    cap.color = Color("#38bdf8")
+    cap.color = COL_BLUE
 
     return body, cap
 
 
 def build_carriage_base():
-    """10_carro_base_lm10uu: twin LM10UU cradles per rod + open-backed twin Z pillars
-    with vertical 60° female dovetail ways + Z-leadscrew support arms at Y=-58 mm."""
-    z_bot_housing = 4.5
+    """10_carro_base_lm10uu: sculpted LM10UU cradles + chamfered open-backed twin Z pillars
+    with vertical 60° female dovetail ways + Z-leadscrew support arms at Y=-59.5 mm."""
     with BuildPart() as bp:
         # 4× LM10UU bearing blocks (2 per rod)
         for sy in (-1, 1):
@@ -558,6 +641,10 @@ def build_carriage_base():
             # Side stiffening wall connecting the two housings
             with Locations((CAR_X_CENTER, sy * RAIL_Y, 19.0)):
                 Box(CAR_X_LEN, 24.0, 17.0)
+            # Decorative 45° outer chamfers along LM10UU tops
+            with Locations((CAR_X_CENTER, sy * 54.0, 27.5)):
+                Box(CAR_X_LEN + 1.0, 4.5, 4.5, rotation=(45.0, 0, 0),
+                    mode=Mode.SUBTRACT)
         # Horizontal bridge deck uniting left & right sides (Z = 27.5..35.0 mm)
         with Locations((CAR_X_CENTER, 0, 0.5 * (CAR_DECK_Z_BOT + CAR_DECK_Z_TOP))):
             Box(CAR_X_LEN, 102.0, CAR_DECK_Z_TOP - CAR_DECK_Z_BOT)
@@ -567,13 +654,22 @@ def build_carriage_base():
             with Locations((CAR_X_CENTER, sy * 0.5 * (PILLAR_INNER_Y + PILLAR_OUTER_Y),
                             CAR_DECK_Z_TOP + pillar_h / 2.0)):
                 Box(PILLAR_X_W, PILLAR_OUTER_Y - PILLAR_INNER_Y, pillar_h)
-            # Base longitudinal gussets reinforcing pillars (top at Z=49 mm -> clears Z-table arm at 53.5 mm!)
+            # Base longitudinal gussets reinforcing pillars (top at Z=49 mm -> clears Z-table arm!)
             for sx in (-1, 1):
                 with Locations((CAR_X_CENTER + sx * (PILLAR_X_W / 2.0 + 7.0),
                                 sy * 0.5 * (PILLAR_INNER_Y + PILLAR_OUTER_Y),
                                 CAR_DECK_Z_TOP + 7.0)):
                     Box(14.0, PILLAR_OUTER_Y - PILLAR_INNER_Y, 14.0)
-        # Lower & upper Z-leadscrew support arms on -Y pillar (X=345, Y=-59.5)
+                # Sleek upper pillar corner chamfers
+                with Locations((CAR_X_CENTER + sx * (PILLAR_X_W / 2.0),
+                                sy * 0.5 * (PILLAR_INNER_Y + PILLAR_OUTER_Y),
+                                PILLAR_TOP_Z)):
+                    Box(4.0, 16.0, 4.0, rotation=(0, 45.0, 0), mode=Mode.SUBTRACT)
+            # Shallow Dremel-style decorative vertical flutes on outer face of pillars
+            for fx in (-11.0, 11.0):
+                with Locations((CAR_X_CENTER + fx, sy * (PILLAR_OUTER_Y - 0.6), 59.0)):
+                    Box(4.0, 1.4, 30.0, mode=Mode.SUBTRACT)
+        # Lower & upper Z-leadscrew support arms on -Y pillar (X=345, Y=-59.5) with rounded tips
         with Locations((Z_SCREW_X, Z_SCREW_Y, 32.5)):
             Box(24.0, 22.0, 10.0)
         with Locations((Z_SCREW_X, Z_SCREW_Y, PILLAR_TOP_Z + 2.5)):
@@ -588,7 +684,6 @@ def build_carriage_base():
                     Cylinder(radius=(LM10UU_OD + CLR_BEARING_FIT) / 2.0,
                              height=LM10UU_L + 0.2,
                              rotation=(0, 90, 0), mode=Mode.SUBTRACT)
-                # Bottom pinch slit & M3*6*5 clamp hole on outer side
                 with Locations((bx, sy * (RAIL_Y + 9.5), Z_RAIL)):
                     Box(LM10UU_L - 4.0, 11.0, 2.0, mode=Mode.SUBTRACT)
                 with Locations((bx, sy * (RAIL_Y + 11.0), Z_RAIL + 7.5)):
@@ -613,31 +708,30 @@ def build_carriage_base():
         with Locations((CAR_X_CENTER, PILLAR_OUTER_Y - M4_4_PILOT_H / 2.0, 58.0)):
             Cylinder(radius=M4_4_PILOT_D / 2.0, height=M4_4_PILOT_H + 0.2,
                      rotation=(90, 0, 0), mode=Mode.SUBTRACT)
-        # Z-leadscrew clearance bores (Ø6.4 mm) + lower thrust bearing hex nut recess
+        # Z-leadscrew clearance bores (Ø6.4 mm)
         with Locations((Z_SCREW_X, Z_SCREW_Y, 32.5)):
             Cylinder(radius=M6_CLEAR_D / 2.0, height=14.0, mode=Mode.SUBTRACT)
         with Locations((Z_SCREW_X, Z_SCREW_Y, PILLAR_TOP_Z + 2.5)):
             Cylinder(radius=M6_CLEAR_D / 2.0, height=12.0, mode=Mode.SUBTRACT)
     base = bp.part
     base.label = "10_carro_base_lm10uu"
-    base.color = Color("#1e293b")
+    base.color = COL_SLATE
     return base
 
 
 def build_z_elevator_table():
-    """11_carro_mesa_elevadora_z: Z-elevator riding in twin 60° pillar dovetails,
-    horizontal X-dovetail slot at X=382 mm, M6 Z-nut arm at Y=-58, M6 X-thrust mount
-    at +Y, and 2× M4*6*6 hold-down clamp bridge posts at (X=312, Y=±29)."""
+    """11_carro_mesa_elevadora_z: Z-elevator flush on z_bot=52.5 mm with engraved
+    5 mm metric scale ticks along front top edge."""
     z_bot = TABLE_TOP_Z - TABLE_THK               # 52.5 mm
     xc_t = 0.5 * (TABLE_X_START + TABLE_X_END)    # 346.5 mm
     len_t = TABLE_X_END - TABLE_X_START           # 103.0 mm
-    table_hw = PILLAR_INNER_Y - 0.3               # 35.7 mm (0.3 mm slide clearance)
+    table_hw = PILLAR_INNER_Y - 0.3               # 35.7 mm
 
     with BuildPart() as bp:
         # Main flat table slab
         with Locations((xc_t, 0, z_bot + TABLE_THK / 2.0)):
             Box(len_t, table_hw * 2.0, TABLE_THK)
-        # Twin vertical 60° male dovetail runners engaging pillar grooves (flush on z_bot for support-free flat printing!)
+        # Twin vertical 60° male dovetail runners flush on z_bot
         for sy in (-1, 1):
             dt_runner = make_dovetail_z_prism(
                 xc=CAR_X_CENTER,
@@ -650,24 +744,25 @@ def build_z_elevator_table():
                 clearance=CLR_DOVETAIL,
             )
             insert(dt_runner)
-            # Short connecting tab between table edge (35.7) and dovetail neck (36.0)
-            # Width 12.6 mm (< 13.7 mm dovetail neck) so zero overlap with pillar groove lips!
             with Locations((CAR_X_CENTER, sy * (table_hw + 0.15), z_bot + TABLE_THK / 2.0)):
                 Box(12.6, 0.35, TABLE_THK)
-        # Z-axis elevator nut arm wrapping around -Y pillar flush on z_bot (Z=52.5..62.5 mm) to reach Y=-59.5
-        # Width 16 mm -> Y=-67.5..-51.5 (1.5 mm clear outside -Y pillar at Y=-50!)
+        # Z-axis elevator nut arm flush on z_bot (Z=52.5..62.5 mm, 1.5 mm clear of -Y pillar)
         with Locations((CAR_X_CENTER, Z_SCREW_Y, z_bot + 5.0)):
             Box(22.0, 16.0, 10.0)
-        # Connecting side cheek below pillar front edge (X=318..325 -> clears pillar at X=326!)
         with Locations((321.5, -49.0, z_bot + 5.0)):
             Box(7.0, 28.0, 10.0)
-        # Rearward arm stays at Y=-63.0..-53.0 -> 3.0 mm clear outside -Y pillar (Y=-50)!
         with Locations((333.5, -58.0, z_bot + 5.0)):
             Box(29.0, 10.0, 10.0)
         # X-axis leadscrew thrust block on +Y rear edge of table (X=382, Y=+35..+44)
         with Locations((X_DOVE_CENTER, 39.5, TABLE_TOP_Z + 7.5)):
             Box(22.0, 9.0, 19.0)
-        # Subtract horizontal X-axis 60° female dovetail groove running along Y across table top
+        # Engraved 5 mm metric reference scale along front (-X) top lip (Y = -25..+25 mm)
+        for y_tick in range(-25, 26, 5):
+            t_len = 6.0 if (y_tick % 10 == 0) else 3.5
+            with Locations((TABLE_X_START + t_len / 2.0 + 0.5, float(y_tick),
+                            TABLE_TOP_Z - 0.3)):
+                Box(t_len, 0.8, 0.7, mode=Mode.SUBTRACT)
+        # Horizontal X-axis 60° female dovetail groove
         dt_x_cut = make_dovetail_xz_cut(
             xc=X_DOVE_CENTER,
             y_start=-table_hw - 2.0,
@@ -702,13 +797,12 @@ def build_z_elevator_table():
                 Cylinder(radius=2.1, height=5.2, mode=Mode.SUBTRACT)
     tbl = bp.part
     tbl.label = "11_carro_mesa_elevadora_z"
-    tbl.color = Color("#0f766e")
+    tbl.color = COL_SLATE
     return tbl
 
 
 def build_x_fence():
-    """12_carro_tope_lateral_x: 100 mm long L-fence riding in table's X-dovetail
-    driven by the M6 X-leadscrew (captive M6 hex nut pocket on fence boss)."""
+    """12_carro_tope_lateral_x: chamfered 100 mm orange parallel fence with index notch."""
     xc_f = 0.5 * (TABLE_X_START + TABLE_X_END)    # 346.5 mm
     len_f = TABLE_X_END - TABLE_X_START - 3.0     # 100.0 mm
     with BuildPart() as bp:
@@ -716,10 +810,20 @@ def build_x_fence():
         with Locations((xc_f, FENCE_INNER_Y + FENCE_THK / 2.0,
                         TABLE_TOP_Z + FENCE_H / 2.0)):
             Box(len_f, FENCE_THK, FENCE_H)
+        # End bevels on fence ends (-X and +X top corners)
+        for sx in (-1, 1):
+            with Locations((xc_f + sx * (len_f / 2.0),
+                            FENCE_INNER_Y + FENCE_THK / 2.0,
+                            TABLE_TOP_Z + FENCE_H)):
+                Box(4.0, FENCE_THK + 2.0, 4.0, rotation=(0, 45.0, 0),
+                    mode=Mode.SUBTRACT)
         # Thickened M6 nut boss aligned with X_DOVE_CENTER = 382 mm, Z = 72 mm
         with Locations((X_DOVE_CENTER, FENCE_INNER_Y + FENCE_THK + 4.5, X_SCREW_Z)):
             Box(20.0, 9.0, 14.0)
-        # Male 60° dovetail slider tongue matching table groove exactly (0.25 mm/side, 0.4 mm bottom gap)
+        # Small index pointer notch on front face aligning with table scale
+        with Locations((TABLE_X_START + 2.0, FENCE_INNER_Y, TABLE_TOP_Z + 2.0)):
+            Box(1.5, 1.2, 4.0, mode=Mode.SUBTRACT)
+        # Male 60° dovetail slider tongue matching table groove exactly
         dt_x_tongue = make_dovetail_xz_cut(
             xc=X_DOVE_CENTER,
             y_start=FENCE_INNER_Y,
@@ -741,45 +845,67 @@ def build_x_fence():
         add(nut_x, mode=Mode.SUBTRACT)
     fence = bp.part
     fence.label = "12_carro_tope_lateral_x"
-    fence.color = Color("#ea580c")
+    fence.color = COL_ORANGE
     return fence
 
 
 def build_clamp_bridge():
-    """13_carro_puente_prensa: Top hold-down clamp bridge spanning Y=-35..+35 mm
-    resting on top of the 15×30 mm plywood strip (Z = 79.5 mm)."""
+    """13_carro_puente_prensa: ergonomic arched cobalt-blue bow hold-down bridge."""
     z_clamp_bot = TABLE_TOP_Z + WOOD_H            # 79.5 mm
+    # Sculpted arched YZ bow profile (flat bottom on wood, taller center arch, sloped ends)
+    bow_pts = [
+        (-35.0, z_clamp_bot),
+        (35.0, z_clamp_bot),
+        (35.0, z_clamp_bot + 8.0),
+        (24.0, z_clamp_bot + 8.5),
+        (16.0, z_clamp_bot + 12.0),
+        (-16.0, z_clamp_bot + 12.0),
+        (-24.0, z_clamp_bot + 8.5),
+        (-35.0, z_clamp_bot + 8.0),
+    ]
     with BuildPart() as bp:
-        with Locations((312.0, 0, z_clamp_bot + 4.5)):
-            Box(16.0, 70.0, 9.0)
-        # Pressure rib pressing squarely over the wood corridor Y=-18..+18
-        with Locations((312.0, 0, z_clamp_bot + 10.5)):
-            Box(10.0, 42.0, 3.0)
-        # Side M4 clamp slots at Y=±29 mm
+        with BuildSketch(Plane.YZ.offset(304.0)) as sk_b:
+            with BuildLine():
+                Polyline(*bow_pts, close=True)
+            make_face()
+        extrude(sk_b.sketch, amount=16.0)
+        # M4 clamp holes + flat seating counterbores at Y = ±29 mm (cb floor = 85.5 mm)
         for sy in (-1, 1):
             with Locations((312.0, sy * 29.0, z_clamp_bot + 4.5)):
                 Cylinder(radius=2.25, height=12.0, mode=Mode.SUBTRACT)
-            with Locations((312.0, sy * 29.0, z_clamp_bot + 8.0)):
-                Cylinder(radius=4.1, height=4.0, mode=Mode.SUBTRACT)
+            with Locations((312.0, sy * 29.0, z_clamp_bot + 10.0)):
+                Cylinder(radius=4.1, height=8.0, mode=Mode.SUBTRACT)
     clamp = bp.part
     clamp.label = "13_carro_puente_prensa"
-    clamp.color = Color("#eab308")
+    clamp.color = COL_BLUE
     return clamp
 
 
 def build_handwheel(name: str) -> Solid:
-    """15_volante_m6_graduado: Ø26 mm × 12 mm graduated M6 handwheel (10 ticks = 0.1 mm)."""
-    r_out = 13.0
-    h = 12.0
+    """15_volante_m6_graduado: Ø28 mm 5-lobe ergonomic Dremel-orange star knob + 10-tick dial."""
+    r_out = 14.0
+    h = 13.0
     with BuildPart() as bp:
-        Cylinder(radius=r_out, height=h, align=(Align.CENTER, Align.CENTER, Align.MIN))
-        # 10 radial tick notches around top perimeter (each 36° = 0.1 mm travel)
+        # Lower ergonomic 5-lobe star grip (Z = 0..9 mm)
+        Cylinder(radius=r_out, height=9.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+        # Upper graduated index collar (Ø24 mm, Z = 9..13 mm)
+        with Locations((0, 0, 9.0)):
+            Cylinder(radius=12.0, height=4.0,
+                     align=(Align.CENTER, Align.CENTER, Align.MIN))
+        # 5 concave finger flutes carved cleanly around the grip ring
+        for k in range(5):
+            ang = math.radians(k * 72.0)
+            fx = 16.2 * math.cos(ang)
+            fy = 16.2 * math.sin(ang)
+            with Locations((fx, fy, 4.5)):
+                Cylinder(radius=5.2, height=10.5, mode=Mode.SUBTRACT)
+        # 10 radial tick notches around top graduated collar (each 36° = 0.1 mm travel)
         for k in range(10):
             ang = math.radians(k * 36.0)
-            tx = (r_out - 0.8) * math.cos(ang)
-            ty = (r_out - 0.8) * math.sin(ang)
-            with Locations((tx, ty, h - 1.2)):
-                Box(2.2, 0.8, 3.0, rotation=(0, 0, k * 36.0), mode=Mode.SUBTRACT)
+            tx = 11.4 * math.cos(ang)
+            ty = 11.4 * math.sin(ang)
+            with Locations((tx, ty, h - 1.1)):
+                Box(2.2, 0.75, 2.6, rotation=(0, 0, k * 36.0), mode=Mode.SUBTRACT)
         # M6 center bore
         Cylinder(radius=M6_CLEAR_D / 2.0, height=h + 2.0,
                  align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)
@@ -788,12 +914,12 @@ def build_handwheel(name: str) -> Solid:
         add(nut, mode=Mode.SUBTRACT)
     hw = bp.part
     hw.label = name
-    hw.color = Color("#dc2626")
+    hw.color = COL_ORANGE
     return hw
 
 
 def build_vblock_accessory() -> Solid:
-    """14_suplemento_bloque_v90: Removable 90° V-block cradle for round bars."""
+    """14_suplemento_bloque_v90: chamfered cobalt-blue 90° V-block cradle with grip grooves."""
     with BuildPart() as bp:
         with Locations((0, 0, 10.0)):
             Box(50.0, 48.0, 20.0)
@@ -801,13 +927,19 @@ def build_vblock_accessory() -> Solid:
         with BuildSketch(Plane.YZ.offset(-27.0)) as sk_v:
             Polygon((-18.0, 21.0), (18.0, 21.0), (0.0, 3.0), align=None)
         extrude(sk_v.sketch, amount=54.0, mode=Mode.SUBTRACT)
+        # Outer 45° chamfers + finger-lift grip grooves on ±Y sides
+        for sy in (-1, 1):
+            with Locations((0, sy * 24.0, 20.0)):
+                Box(52.0, 3.0, 3.0, rotation=(45.0, 0, 0), mode=Mode.SUBTRACT)
+            with Locations((0, sy * 23.6, 10.0)):
+                Box(36.0, 1.8, 3.5, mode=Mode.SUBTRACT)
         # 2× bottom locating lugs matching table holes (Y=±22 mm)
         for sy in (-1, 1):
             with Locations((0, sy * 22.0, -1.0)):
                 Cylinder(radius=1.9, height=2.2)
     vb = bp.part
     vb.label = "14_suplemento_bloque_v90"
-    vb.color = Color("#7c3aed")
+    vb.color = COL_BLUE
     return vb
 
 
@@ -816,19 +948,14 @@ def build_tolerance_coupon() -> Solid:
     with BuildPart() as bp:
         with Locations((0, 0, 6.0)):
             Box(55.0, 35.0, 12.0)
-        # Ø10.30 mm slip bore (for 10 mm steel rod / guide bridge check)
         with Locations((-15.0, 5.0, 6.0)):
             Cylinder(radius=RAIL_R + CLR_SLIP_RADIAL, height=14.0, mode=Mode.SUBTRACT)
-        # M4*6*6 heat-set insert pilot hole
         with Locations((2.0, 7.0, 12.0 - M4_6_PILOT_H / 2.0)):
             Cylinder(radius=M4_6_PILOT_D / 2.0, height=M4_6_PILOT_H + 0.2, mode=Mode.SUBTRACT)
-        # M3*6*5 heat-set insert pilot hole
         with Locations((14.0, 7.0, 12.0 - M3_6_PILOT_H / 2.0)):
             Cylinder(radius=M3_6_PILOT_D / 2.0, height=M3_6_PILOT_H + 0.2, mode=Mode.SUBTRACT)
-        # M6 hex nut pocket
         nut = make_hex_prism(M6_NUT_AF, M6_NUT_H).translate((14.0, -8.0, 12.0 - M6_NUT_H + 0.1))
         add(nut, mode=Mode.SUBTRACT)
-        # 60° dovetail female test notch on front (-Y) edge
         dt_c = make_dovetail_z_prism(
             xc=-10.0,
             y_face=-17.5,
@@ -844,6 +971,33 @@ def build_tolerance_coupon() -> Solid:
     coupon.label = "16_prueba_tolerancias_10min"
     coupon.color = Color("#10b981")
     return coupon
+
+
+def build_profile_fit_gauge() -> Solid:
+    """17_galga_perfil_dremel_c1_c2: 6-minute dual flat gauge to test BOTH C1 circular
+    collar (Ø26.8 mm) and C2 true superellipse (50.4×57.6, p=2.35) on the physical Dremel 4250."""
+    pts_c2 = superellipse_points_2d(C2_BORE_W, C2_BORE_H, p=C2_BORE_P, n_pts=96)
+    with BuildPart() as bp:
+        with BuildSketch() as sk:
+            RectangleRounded(104.0, 70.0, 10.0)
+        extrude(sk.sketch, amount=4.0)
+        # Left: C1 circular collar bore + top split slot
+        with Locations((-28.0, 0.0, 2.0)):
+            Cylinder(radius=C1_BORE_DIA / 2.0, height=6.0, mode=Mode.SUBTRACT)
+        with Locations((-28.0, 24.0, 2.0)):
+            Box(2.5, 28.0, 6.0, mode=Mode.SUBTRACT)
+        # Right: C2 true superellipse bore + top split slot
+        with BuildSketch(Plane.XY.offset(-1.0)) as sk_se:
+            with BuildLine():
+                Polyline(*[(y + 18.0, z) for (y, z) in pts_c2], close=True)
+            make_face()
+        extrude(sk_se.sketch, amount=6.0, mode=Mode.SUBTRACT)
+        with Locations((18.0, 29.0, 2.0)):
+            Box(2.5, 16.0, 6.0, mode=Mode.SUBTRACT)
+    gauge = bp.part
+    gauge.label = "17_galga_perfil_dremel_c1_c2"
+    gauge.color = COL_ORANGE
+    return gauge
 
 
 # ==============================================================================
@@ -889,7 +1043,7 @@ def build_reference_hardware():
         s.color = Color("#94a3b8")
         hw.append(s)
 
-    # Husillo roscado M6 Z (vertical en X=345, Y=-58)
+    # Husillo roscado M6 Z (vertical en X=345, Y=-59.5)
     with BuildPart() as bp:
         with Locations((Z_SCREW_X, Z_SCREW_Y, 66.0)):
             Cylinder(radius=3.0, height=70.0)
@@ -938,10 +1092,10 @@ def build_reference_hardware():
         hw.append(b)
 
     for idx, sy in enumerate((-1, 1), start=1):
-        # C1 cap: counterbore floor at 92.0 - 5.5 = 86.5
-        add_bolt(f"hw_m4_c1_{idx}", (C1_X_CENTER, sy * C1_BOLT_Y, 76.5), 86.5, 20.0)
-        # C2 cap: counterbore floor at 109.5 - 8.5 = 101.0
-        add_bolt(f"hw_m4_c2_cap_{idx}", (C2_X_CENTER, sy * C2_BOLT_Y, 84.0), 101.0, 34.0)
+        # C1 cap: counterbore floor at Z=80.5 -> head 80.5..84.5, shaft 66.5..80.5
+        add_bolt(f"hw_m4_c1_{idx}", (C1_X_CENTER, sy * C1_BOLT_Y, 73.5), 80.5, 14.0)
+        # C2 cap: counterbore floor at Z=85.0 -> head 85.0..89.0, shaft 68.0..85.0
+        add_bolt(f"hw_m4_c2_cap_{idx}", (C2_X_CENTER, sy * C2_BOLT_Y, 76.5), 85.0, 17.0)
         # C2 calibration flange: sits at Z=44.0 (top of bottom flange)
         add_bolt(f"hw_m4_c2_cal_{idx}", (C2_X_CENTER, sy * C2_BOLT_Y, 39.0), 44.0, 10.0)
         # Top hold-down clamp bridge: counterbore floor at 79.5 + 6.0 = 85.5
@@ -971,6 +1125,7 @@ hw_x_wheel = build_handwheel("15b_volante_m6_x").rotate(Axis.X, -90.0).translate
 
 vblock_acc = build_vblock_accessory()
 tol_coupon = build_tolerance_coupon()
+profile_gauge = build_profile_fit_gauge()
 
 printable_parts = [
     c1_base, c1_cap,
@@ -988,17 +1143,17 @@ printable_parts = [
 
 reference_hw = build_reference_hardware()
 
-# Export individual Bambu Lab A1 print-ready STLs when running directly or enabled
+# Portable relative export path (PC & Laptop)
 stl_dir = Path(__file__).resolve().parent.parent / "exports" / "stl_bambu_a1"
 if os.environ.get("GEMCAD_EXPORT_STLS", "1") == "1":
     stl_dir.mkdir(parents=True, exist_ok=True)
-    # Print orientations (rotate to sit flat on bed Z=0 for minimal/zero supports)
+    # Optimal flat print orientations (zero/minimal supports, hoop strength around bores)
     print_specs = [
         ("01_cabezal_delantero_base", c1_base, (0, 0, 0)),
-        ("02_cabezal_delantero_tapa", c1_cap, (180, 0, 0)),
+        ("02_cabezal_delantero_tapa", c1_cap, (0, 90, 0)),
         ("03_cabezal_trasero_base", c2_base, (0, 0, 0)),
-        ("04_cabezal_trasero_cuna_ajustable", c2_cradle, (0, 0, 0)),
-        ("05_cabezal_trasero_tapa", c2_cap, (180, 0, 0)),
+        ("04_cabezal_trasero_cuna_ajustable", c2_cradle, (0, 90, 0)),
+        ("05_cabezal_trasero_tapa", c2_cap, (0, 90, 0)),
         ("06_bloque_trasero_varillas", rear_block, (0, 0, 0)),
         ("07_tope_profundidad", depth_stop, (0, 90, 0)),
         ("08_puente_guia_broca", guide_body, (0, 90, 0)),
@@ -1010,6 +1165,7 @@ if os.environ.get("GEMCAD_EXPORT_STLS", "1") == "1":
         ("14_suplemento_bloque_v90", vblock_acc, (0, 90, 0)),
         ("15_volante_m6_graduado", build_handwheel("15_volante_m6_graduado"), (0, 0, 0)),
         ("16_prueba_tolerancias_10min", tol_coupon, (0, 0, 0)),
+        ("17_galga_perfil_dremel_c1_c2", profile_gauge, (0, 0, 0)),
     ]
     for stem, solid, rot_xyz in print_specs:
         oriented = solid.rotate(Axis.X, rot_xyz[0]).rotate(Axis.Y, rot_xyz[1]).rotate(Axis.Z, rot_xyz[2])

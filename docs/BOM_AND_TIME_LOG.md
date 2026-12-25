@@ -45,9 +45,10 @@
 | 2026-12-25 | **3A. User bench prep:** 105 mm photos + insert kit photo + vent correction | *(fill in)* | `TBD` | — | Done *(user to log)* |
 | 2026-12-25 | **3B. Photogrammetry + Build123d CAD Rev 1 + DFM audit + 16 STLs** | `17:31 – 17:55` | **`0 h 25 min`** | — | Done |
 | 2026-12-25 | **3C. Repo organization, full Antigravity docs & GitHub push** | `17:56 – 18:06` | **`0 h 10 min`** | — | Done |
-| *Pending* | **4. Place HTA3D order + print `16_prueba_tolerancias_10min.stl`** | — | *~0 h 15 min est.* | *~10 min print + 24–48 h ship* | Pending |
+| 2026-12-25 | **3D. Rev 2 superellipse `p=2.35`, Dremel industrial styling & `17_galga`** | `18:06 – 18:21` | **`0 h 15 min`** | — | Done |
+| *Pending* | **4. Place HTA3D order + print `17_galga` + `16_prueba`** | — | *~0 h 15 min est.* | *~16 min print + 24–48 h ship* | Pending |
 | *Pending* | **5. Print remaining 15 STLs (Bambu Lab A1, PETG, ~2–3 plates)** | — | *~0 h 20 min est.* | *~5–8 h print* | Pending |
 | *Pending* | **6. Prepare `~500×140` base + cut `M6` rod** | — | *~0 h 25–45 min est.* | — | Pending |
 | *Pending* | **7. Heat-set `23` inserts + assembly + `C2` coaxiality calibration + test drill** | — | *~1 h 05–1 h 30 min est.* | — | Pending |
-| **SUBTOTAL LOGGED (excl. user photo prep)** | | | **`1 h 37 min`** | — | |
+| **SUBTOTAL LOGGED (excl. user photo prep)** | | | **`1 h 52 min`** | — | |
 | **PROJECT TOTAL ESTIMATE** | | | **`~3 h 45 min – 4 h 45 min`** | **`~5–8 h print + ship`** | |

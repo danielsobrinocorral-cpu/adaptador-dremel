@@ -28,7 +28,7 @@ Build a low-cost (**≤ 20 €**), modular horizontal boring fixture for a **Dre
    - `~140 mm` usable carriage stroke — supports both current **`DIN 340` (`100 mm` total / `66 mm` flute → `~65–70 mm` depth)** and future **`DIN 1869` (`155 mm` → `100 mm` real depth)**.
 2. **Fixed Headstock — Zero-Vent-Obstruction Split Clamps (`C1` + `C2`):**
    - **`C1` (Front, `X_dremel = 16–30 mm`):** Circular split clamp on *EZ Twist* nose collar (`Ø 26.8 mm`, `14 mm` wide, concentric with spindle `Z = 72.0 mm`, `2× M4*6*6` inserts).
-   - **`C2` (Rear, `X_dremel = 117–139 mm`):** 3-piece split clamp on solid `"4250"` mid-body (`50.4 × 57.6 mm`, `R = 16.0 mm`, shifted `+1.4 mm` upward vs spindle axis), with a **lower calibration cradle (`±2.0 mm` slotted adjustment)** locked by `2× M4*6*6` bolts for dead-zero coaxiality.
+   - **`C2` (Rear, `X_dremel = 117–139 mm`):** 3-piece horseshoe superellipse clamp on solid `"4250"` mid-body (`50.4 × 57.6 mm`, Lamé `p = 2.35`, shifted `+1.4 mm` upward vs spindle axis), with a **lower calibration cradle (`±2.0 mm` slotted adjustment)** locked by `2× M4*6*6` bolts for dead-zero coaxiality.
    - **Clamp spacing:** `105.0 mm` center-to-center (`C2` at `X = 24.0 mm`, `C1` at `X = 129.0 mm`, collet nut tip at `X = 152.0 mm`).
 3. **Sliding Removable Drill Guide Bridge (`2× 623ZZ`):**
    - Rides on `Ø 10.30 mm` integral PETG slip sleeves (0 € extra linear bearings), resting cleanly by gravity on the rods.
@@ -59,8 +59,8 @@ Build a low-cost (**≤ 20 €**), modular horizontal boring fixture for a **Dre
 
 ## 4. Antigravity CAD Plugin & Cross-Device Continuity Protocol
 
-- **Single parametric source of truth:** [`scripts/dremel_4250_torno_horizontal.py`](./scripts/dremel_4250_torno_horizontal.py) drives both `cad/dremel_4250_assembly.step` and all 16 flat-oriented STLs in `exports/stl_bambu_a1/`.
-- **Real-kernel validation:** After any geometry edit, re-run `gemcad_check_step` (`checks=["dfm"]`, `process="fdm"`, `nozzle_width_mm=0.4`) and verify watertightness of all 16 exported STLs via `trimesh`.
+- **Single parametric source of truth:** [`scripts/dremel_4250_torno_horizontal.py`](./scripts/dremel_4250_torno_horizontal.py) drives both `cad/dremel_4250_assembly.step` and all 17 flat-oriented STLs in `exports/stl_bambu_a1/`.
+- **Real-kernel validation:** After any geometry edit, re-run `gemcad_check_step` (`checks=["dfm"]`, `process="fdm"`, `nozzle_width_mm=0.4`) and verify watertightness of all 17 exported STLs via `trimesh`.
 - **Auto-Sync (`PC ↔ Laptop`):** Follow [`.agents/rules/auto-sync-docs.md`](./.agents/rules/auto-sync-docs.md) — update `CONTEXT.md` (plus `docs/MEASUREMENTS.md` / `docs/BOM_AND_TIME_LOG.md`), commit, and push to `origin/main` after every substantive turn.
 
 ---
@@ -80,4 +80,4 @@ Build a low-cost (**≤ 20 €**), modular horizontal boring fixture for a **Dre
 - `docs/references/checklist_dremel_4250_movil.pdf` — Mobile 3-page workshop checklist
 - `scripts/dremel_4250_torno_horizontal.py` — Parametric Build123d source script
 - `cad/dremel_4250_assembly.step` — Verified 35-solid colored assembly + preview PNGs
-- `exports/stl_bambu_a1/` — 16 watertight print-ready `.stl` files for Bambu Lab A1
+- `exports/stl_bambu_a1/` — 17 watertight print-ready `.stl` files for Bambu Lab A1 (incl. `17_galga_perfil_dremel_c1_c2.stl`)

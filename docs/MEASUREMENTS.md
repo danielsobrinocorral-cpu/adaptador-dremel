@@ -31,7 +31,7 @@
 | `C1` clamp width & center-to-collet | `C1_CLAMP_W` / `C1_X_CENTER` | **`14.0 mm`** / `X = 129.0` | Collet tip sits at `X = 152.0 mm` |
 | `C2` mid-body width (horizontal) | `C2_BORE_W` | **`50.4 mm`** | `superior.JPG` shadow-filtered silhouette |
 | `C2` mid-body height (vertical) | `C2_BORE_H` | **`57.6 mm`** | `lateral.JPG` edge gradient (`top +30.2`, `bot -27.4` avg) |
-| `C2` corner radius | `C2_BORE_R` | **`16.0 mm`** | Rounded stadium/superellipse matching body shell |
+| `C2` profile curve (front-on photos) | `C2_BORE_P` | **`p = 2.35` (Lamé superellipse)** | Continuous curved shell from `dremel_4250_front_1..3.jpg` (replaces Rev 1 flat-sided rounded rectangle) |
 | `C2` vertical body offset vs. spindle | `C2_Z_OFFSET` | **`+1.4 mm`** | Body centerline shifted `+1.4 mm` upward relative to drill axis |
 | `C2` clamp width & center-to-center | `C2_CLAMP_W` / `C2_X_CENTER` | **`22.0 mm`** / `X = 24.0` | **`105.0 mm`** center-to-center between `C1` and `C2` |
 
@@ -75,9 +75,9 @@
 
 ---
 
-## 5. Phase 4B Test-Coupon Fit Deltas (`16_prueba_tolerancias_10min.stl`)
+## 5. Phase 4B Fit-Gauge Deltas (`17_galga_perfil_dremel_c1_c2.stl` + `16_prueba_tolerancias_10min.stl`)
 
-> Print [`exports/stl_bambu_a1/16_prueba_tolerancias_10min.stl`](../exports/stl_bambu_a1/16_prueba_tolerancias_10min.stl) first in PETG on Bambu Lab A1 (`0.4 mm` nozzle, `0.20 mm` layer, `4–5` walls) and record actual fit below:
+> Print [`17_galga_perfil_dremel_c1_c2.stl`](../exports/stl_bambu_a1/17_galga_perfil_dremel_c1_c2.stl) (~6 min) and [`16_prueba_tolerancias_10min.stl`](../exports/stl_bambu_a1/16_prueba_tolerancias_10min.stl) (~10 min) first in PETG on Bambu Lab A1 (`0.4 mm` nozzle, `0.20 mm` layer, `4–5` walls) and record actual fit below:
 
 | Feature on Coupon | Nominal CAD (mm) | Actual Fit Result | Required Delta (`±0.1 mm`) | Approved? |
 |---|---|---|---|---|
