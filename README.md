@@ -12,7 +12,7 @@ CAD solids are generated parametrically with Google's Antigravity **CAD and Simu
 
 ![Step-by-step 3D assembly animation — Dremel 4250 horizontal boring jig (Rev 3)](./docs/references/ensamblaje_dremel_4250.gif)
 
-> **Quick links:** [8-Page Dremel-Style Assembly Manual (PDF)](./docs/references/manual_montaje_dremel_4250.pdf) · [HD Assembly Video (`H.264 MP4`)](./docs/references/ensamblaje_dremel_4250.mp4) · [Purchase List w/ Direct Links & Hours (PDF)](./docs/references/lista_compra_y_horas_dremel_4250.pdf)
+> **Quick links:** [8-Page Dremel-Style Assembly Manual (PDF)](./docs/references/manual_montaje_dremel_4250.pdf) · [Full HD 1080p Assembly Video (`30 s · H.264 MP4`)](./docs/references/ensamblaje_dremel_4250.mp4) · [Purchase List w/ Direct Links & Hours (PDF)](./docs/references/lista_compra_y_horas_dremel_4250.pdf)
 
 ---
 
@@ -29,9 +29,9 @@ All persistent project state, verified photogrammetry, engineering rationale, au
 | [`docs/MEASUREMENTS.md`](./docs/MEASUREMENTS.md) | Calibrated 105 mm photogrammetry dimensions, Dremel 4250 axial clear zones, brass insert kit specs, and Bambu A1 fit deltas |
 | [`docs/BOM_AND_TIME_LOG.md`](./docs/BOM_AND_TIME_LOG.md) | Itemized `≤ 20 €` hardware BOM with direct buy links, exact brass insert usage, and work time-tracking log (`2 h 45 min` active logged) |
 | [`docs/photos/`](./docs/photos/) | Calibrated 105 mm photos (`100.0 mm` caliper scale), workpiece photo, `DIN 340` drill package, and brass insert kit photo |
-| [`docs/references/manual_montaje_dremel_4250.pdf`](./docs/references/manual_montaje_dremel_4250.pdf) | **8-page A4 assembly manual styled after the official Dremel Quick Start Guide (pure-white Blender 5.3 renders)** |
-| [`docs/references/ensamblaje_dremel_4250.gif`](./docs/references/ensamblaje_dremel_4250.gif) | **Step-by-step 3D assembly animation GIF (`720×456`, 96 frames)** |
-| [`docs/references/ensamblaje_dremel_4250.mp4`](./docs/references/ensamblaje_dremel_4250.mp4) | **HD 3D assembly animation video (`960×608`, H.264 MP4, 0.55 MB)** |
+| [`docs/references/manual_montaje_dremel_4250.pdf`](./docs/references/manual_montaje_dremel_4250.pdf) | **8-page A4 assembly manual styled after the official Dremel Quick Start Guide (Shaded with Edges via GPv3 LineArt, coaxial exploded view w/ exact leader lines, authentic Dremel QSG tables & real CAD drill-usage render; 3.72 MB)** |
+| [`docs/references/ensamblaje_dremel_4250.gif`](./docs/references/ensamblaje_dremel_4250.gif) | **Step-by-step 3D assembly animation GIF (`640×360`, 120 frames, Shaded with Edges, 4.10 MB)** |
+| [`docs/references/ensamblaje_dremel_4250.mp4`](./docs/references/ensamblaje_dremel_4250.mp4) | **Full HD 3D assembly animation video (`1920×1080 · 30 s · 24 fps · H.264 MP4 · Shaded with Edges`, 5.86 MB)** |
 | [`docs/references/lista_compra_y_horas_dremel_4250.pdf`](./docs/references/lista_compra_y_horas_dremel_4250.pdf) | **Clickable 2-page A4 purchase list (direct links) & working-hours log PDF** |
 | [`docs/references/checklist_dremel_4250_movil.pdf`](./docs/references/checklist_dremel_4250_movil.pdf) | Mobile-formatted 3-page workshop checklist PDF |
 | [`scripts/dremel_4250_torno_horizontal.py`](./scripts/dremel_4250_torno_horizontal.py) | Single-source parametric Build123d script generating `.step` + all 17 flat-oriented `.stl` files |
