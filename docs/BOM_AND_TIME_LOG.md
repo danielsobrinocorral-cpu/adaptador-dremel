@@ -1,8 +1,8 @@
 # Bill of Materials (`≤ 20 €`) & Work Time-Tracking Log
 
-> **Last updated:** 2026-12-25 (**Rev 3 — Support-Free, Recoverable `LM10UU` & Reinforced X-Fence**)
+> **Last updated:** 2026-12-26 (**Rev 3 — Support-Free, Recoverable `LM10UU`, Reinforced X-Fence, 3D Animation & Manual**)
 > **Budget ceiling:** **`20.00 €`** all-in (hardware + shipping + common fasteners)
-> **Printable PDF with clickable buy links & hours:** [`docs/references/lista_compra_y_horas_dremel_4250.pdf`](./references/lista_compra_y_horas_dremel_4250.pdf)
+> **Printable PDFs:** [Purchase list & hours](./references/lista_compra_y_horas_dremel_4250.pdf) · [Illustrated 4-page assembly manual](./references/manual_montaje_dremel_4250.pdf) · [3D animation MP4](./references/ensamblaje_dremel_4250.mp4)
 
 ---
 
@@ -49,9 +49,10 @@
 | 2026-12-25 | **3C. Repo organization, full Antigravity docs & GitHub push** | `17:56 – 18:06` | **`0 h 10 min`** | — | Done |
 | 2026-12-25 | **3D. Rev 2 superellipse `p=2.35`, Dremel industrial styling & `17_galga`** | `18:06 – 18:21` | **`0 h 15 min`** | — | Done |
 | 2026-12-25 | **3E. Rev 3 support-free redesign, recoverable `LM10UU` + tunnel, reinforced X-fence (`Ø 6.4 mm` teardrop steel-rod bore), 17 STLs, purchase/hours PDF & GitHub push** | `18:21 – 18:55` | **`0 h 34 min`** | — | Done |
+| 2026-12-26 | **3F. Blender 5.3 EEVEE assembly animation (`GIF` + `H.264 MP4`) & 4-page illustrated assembly manual PDF** | `11:59 – 12:10` | **`0 h 11 min`** | — | Done |
 | *Pending* | **4. Place HTA3D order + print `17_galga` + `16_prueba`** | — | *~0 h 15 min est.* | *~16 min print + 24–48 h ship* | Pending |
 | *Pending* | **5. Print remaining 15 STLs (Bambu Lab A1, PETG, ~2–3 plates, 0 supports)** | — | *~0 h 20 min est.* | *~5–8 h print* | Pending |
 | *Pending* | **6. Prepare `~500×140` base + cut `M6` rod (3 cuts)** | — | *~0 h 25–45 min est.* | — | Pending |
 | *Pending* | **7. Heat-set `23` inserts + assembly + `C2` coaxiality calibration + test drill** | — | *~1 h 05–1 h 30 min est.* | — | Pending |
-| **SUBTOTAL LOGGED (excl. user photo prep)** | | | **`2 h 26 min`** | — | |
-| **PROJECT TOTAL ESTIMATE** | | | **`~4 h 30 min – 5 h 15 min`** | **`~5–8 h print + ship`** | |
+| **SUBTOTAL LOGGED (excl. user photo prep)** | | | **`2 h 37 min`** | — | |
+| **PROJECT TOTAL ESTIMATE** | | | **`~4 h 40 min – 5 h 25 min`** | **`~5–8 h print + ship`** | |

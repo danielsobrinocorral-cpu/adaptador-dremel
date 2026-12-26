@@ -10,6 +10,10 @@
 
 CAD solids are generated parametrically with Google's Antigravity **CAD and Simulation (`cad`)** plugin (`Build123d` on OpenCASCADE `OCP`), validated with `gemcad_check_step`, exported as a colored `.step` assembly (`cad/dremel_4250_assembly.step`), and split into **17 watertight, support-free, flat-oriented `.stl` files** (`exports/stl_bambu_a1/`, all `>46°` ≤ `1.66 %`).
 
+![Step-by-step 3D assembly animation — Dremel 4250 horizontal boring jig (Rev 3)](./docs/references/ensamblaje_dremel_4250.gif)
+
+> **Quick links:** [Illustrated 4-Page Assembly Manual (PDF)](./docs/references/manual_montaje_dremel_4250.pdf) · [HD Assembly Video (`H.264 MP4`)](./docs/references/ensamblaje_dremel_4250.mp4) · [Purchase List w/ Direct Links & Hours (PDF)](./docs/references/lista_compra_y_horas_dremel_4250.pdf)
+
 ---
 
 ## Working Across PC & Laptop (Antigravity Context Sync)
@@ -23,8 +27,11 @@ All persistent project state, verified photogrammetry, engineering rationale, au
 | [`docs/ENGINEERING_PLAN.md`](./docs/ENGINEERING_PLAN.md) | Deep-hole drilling physics (`L/D = 33:1`, whirling RPM), `DIN 340` vs `DIN 1869` reach, rail stiffness, and DFM/DFA analysis |
 | [`docs/AUDIT_REPORT.md`](./docs/AUDIT_REPORT.md) | Rev 1 → Rev 3 CAD & DFM audit scorecard (`35/35` valid closed solids, `0/595` collisions, `0` blatant defects, `17/17` watertight zero-support STLs) |
 | [`docs/MEASUREMENTS.md`](./docs/MEASUREMENTS.md) | Calibrated 105 mm photogrammetry dimensions, Dremel 4250 axial clear zones, brass insert kit specs, and Bambu A1 fit deltas |
-| [`docs/BOM_AND_TIME_LOG.md`](./docs/BOM_AND_TIME_LOG.md) | Itemized `≤ 20 €` hardware BOM with direct buy links, exact brass insert usage, and work time-tracking log (`2 h 26 min` active logged) |
+| [`docs/BOM_AND_TIME_LOG.md`](./docs/BOM_AND_TIME_LOG.md) | Itemized `≤ 20 €` hardware BOM with direct buy links, exact brass insert usage, and work time-tracking log (`2 h 37 min` active logged) |
 | [`docs/photos/`](./docs/photos/) | Calibrated 105 mm photos (`100.0 mm` caliper scale), workpiece photo, `DIN 340` drill package, and brass insert kit photo |
+| [`docs/references/manual_montaje_dremel_4250.pdf`](./docs/references/manual_montaje_dremel_4250.pdf) | **Illustrated 4-page A4 assembly manual PDF (Blender 5.3 EEVEE renders)** |
+| [`docs/references/ensamblaje_dremel_4250.gif`](./docs/references/ensamblaje_dremel_4250.gif) | **Step-by-step 3D assembly animation GIF (`720×456`, 96 frames)** |
+| [`docs/references/ensamblaje_dremel_4250.mp4`](./docs/references/ensamblaje_dremel_4250.mp4) | **HD 3D assembly animation video (`960×608`, H.264 MP4, 0.55 MB)** |
 | [`docs/references/lista_compra_y_horas_dremel_4250.pdf`](./docs/references/lista_compra_y_horas_dremel_4250.pdf) | **Clickable 2-page A4 purchase list (direct links) & working-hours log PDF** |
 | [`docs/references/checklist_dremel_4250_movil.pdf`](./docs/references/checklist_dremel_4250_movil.pdf) | Mobile-formatted 3-page workshop checklist PDF |
 | [`scripts/dremel_4250_torno_horizontal.py`](./scripts/dremel_4250_torno_horizontal.py) | Single-source parametric Build123d script generating `.step` + all 17 flat-oriented `.stl` files |
